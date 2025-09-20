@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QR Code Generator</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin: 40px; }
+    input, button { font-size: 1rem; margin: 8px; padding: 8px; }
+    img { margin: 20px auto; display: block; }
+  </style>
+</head>
+<body>
+  <h1>QR Code Generator</h1>
+  <input type="text" id="dataInput" placeholder="Enter text or URL" size="40" />
+  <button onclick="generateQR()">Generate QR</button>
+  <div>
+    <img id="qrImage" alt="QR Code will appear here" style="display:none;" />
+  </div>
+  <script>
+    function generateQR() {
+      const data = document.getElementById('dataInput').value;
+      if (!data) return alert('Please enter text or URL.');
+
+      fetch('http://127.0.0.1:5000/generate', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ data })
+      })
+      .then(response => response.blob())
+      .then(blob => {
+        const qrImage = document.getElementById('qrImage');
+        qrImage.src = URL.createObjectURL(blob);
+        qrImage.style.display = 'block';
+      })
+      .catch(err => {
+        alert('Failed to generate QR code.');
+        console.error(err);
+      });
+    }
+  </script>
+</body>
+</html>
+
+
